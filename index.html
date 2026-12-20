@@ -74,7 +74,10 @@ textarea{min-height:70px;resize:vertical}
 <body>
 <header>
   <h1>أوردراتي</h1>
-  <button class="btn-ghost" id="exp">نسخة احتياطية</button>
+  <div style="display:flex;gap:8px;align-items:center">
+    <button class="btn-ghost" id="closeShift">قفل الشيفت</button>
+    <button class="btn-ghost" id="exp">نسخة احتياطية</button>
+  </div>
 </header>
 
 <div class="stats">
@@ -114,6 +117,7 @@ textarea{min-height:70px;resize:vertical}
 
 <script>
 const KEY = 'orders_v1';
+const SHIFT_KEY = 'orders_shift_start_v1';
 const ST = {
   new:['جديد','#2563eb'], prep:['قيد التجهيز','#b45309'], out:['خرج للتوصيل','#7c3aed'],
   done:['تم التسليم','#15803d'], cancel:['ملغي','#b91c1c']
@@ -127,6 +131,8 @@ const total = o => sub(o) + (+o.fee || 0);
 
 let orders = [];
 try { orders = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { orders = []; }
+let shiftStart = Number(localStorage.getItem(SHIFT_KEY)) || Date.now();
+if (!localStorage.getItem(SHIFT_KEY)) localStorage.setItem(SHIFT_KEY, String(shiftStart));
 let filter = 'all', query = '';
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(orders)); } catch (e) { alert('تعذر الحفظ: مساحة التخزين ممتلئة'); } };
 
@@ -233,6 +239,21 @@ $('saveBtn').onclick = () => {
     status: 'new', createdAt: Date.now()
   });
   save(); closeSheet(); filter = 'all'; render();
+};
+
+/* ---- close shift ---- */
+$('closeShift').onclick = () => {
+  const shiftOrders = orders.filter(o => Number(o.createdAt) >= shiftStart);
+  const activeOrders = shiftOrders.filter(o => o.status !== 'cancel');
+  const sales = activeOrders.reduce((sum, o) => sum + total(o), 0);
+  const canceled = shiftOrders.length - activeOrders.length;
+  const startText = new Date(shiftStart).toLocaleString('ar-EG', {dateStyle:'short', timeStyle:'short'});
+  const endText = new Date().toLocaleString('ar-EG', {dateStyle:'short', timeStyle:'short'});
+  const message = `تقرير الشيفت\\nمن: ${startText}\\nإلى: ${endText}\\n\\nعدد الأوردرات: ${shiftOrders.length.toLocaleString('ar-EG')}\\nالأوردرات غير الملغية: ${activeOrders.length.toLocaleString('ar-EG')}\\nالأوردرات الملغية: ${canceled.toLocaleString('ar-EG')}\\nإجمالي المبيعات (بدون الملغي): ${money(sales)}\\n\\nهيبدأ شيفت جديد بعد التأكيد.`;
+  if (!confirm(message)) return;
+  shiftStart = Date.now();
+  localStorage.setItem(SHIFT_KEY, String(shiftStart));
+  alert('تم قفل الشيفت وبدء شيفت جديد بنجاح.');
 };
 
 /* ---- backup ---- */
