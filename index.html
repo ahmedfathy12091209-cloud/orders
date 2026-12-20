@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أوردراتي</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+:root{--bg:#eef2f1;--card:#fff;--ink:#14262b;--mut:#5b6f74;--line:#d5dfdd;--pri:#0f766e;--pri2:#0b5a54;--acc:#f59e0b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,sans-serif;font-size:16px;line-height:1.5;padding-bottom:110px}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+header{background:var(--pri);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+header h1{margin:0;font-size:24px}
+.btn-ghost{background:rgba(255,255,255,.16);color:#fff;border-radius:10px;padding:10px 14px;font-weight:600;min-height:44px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 16px 0}
+.stat{background:var(--card);border-radius:14px;padding:12px 14px;border:1px solid var(--line)}
+.stat b{display:block;font-size:22px}
+.stat span{color:var(--mut);font-size:14px}
+.tools{padding:12px 16px 0}
+.search{width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:12px;background:#fff;font-size:16px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 4px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:9px 14px;font-weight:600;min-height:44px}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+#list{padding:8px 16px;display:grid;gap:12px}
+.order{background:var(--card);border-radius:16px;border:1px solid var(--line);border-inline-start:6px solid var(--c,#999);padding:14px}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:700;font-size:18px}
+.badge{color:#fff;background:var(--c);border-radius:8px;padding:3px 10px;font-size:14px;font-weight:600;white-space:nowrap}
+.meta{color:var(--mut);font-size:14px;margin-top:2px}
+.items{margin:10px 0;padding:10px 12px;background:#f5f8f7;border-radius:10px;font-size:15px}
+.items div{display:flex;justify-content:space-between;gap:8px}
+.note{font-size:14px;color:#7a4d00;background:#fff4d9;border-radius:8px;padding:6px 10px;margin-bottom:10px}
+.sum{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:10px}
+.sum small{font-weight:500;color:var(--mut);font-size:14px}
+.sts{display:flex;flex-wrap:wrap;gap:6px}
+.sts button{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:8px 11px;font-size:14px;font-weight:600;min-height:40px}
+.sts button.cur{background:var(--c);border-color:var(--c);color:#fff}
+.acts{display:flex;gap:8px;margin-top:10px}
+.acts a,.acts button{flex:1;text-align:center;text-decoration:none;color:var(--pri2);background:#e3f2f0;border-radius:10px;padding:10px;font-weight:700;font-size:15px;min-height:44px}
+.acts .del{color:#b91c1c;background:#fde8e8;flex:0 0 auto}
+.empty{text-align:center;color:var(--mut);padding:40px 20px}
+.fab{position:fixed;inset-inline:16px;bottom:calc(16px + env(safe-area-inset-bottom));background:var(--acc);color:#2a1a00;font-weight:800;font-size:18px;border-radius:16px;padding:16px;box-shadow:0 6px 18px rgba(0,0,0,.22);min-height:56px}
+.sheet{position:fixed;inset:0;background:rgba(10,25,28,.55);display:none;z-index:10}
+.sheet.open{display:block}
+.panel{position:absolute;inset-inline:0;bottom:0;max-height:94%;background:var(--bg);border-radius:20px 20px 0 0;display:flex;flex-direction:column}
+.ph{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;border-bottom:1px solid var(--line)}
+.ph h2{margin:0;font-size:20px}
+.close{background:#fff;border-radius:50%;width:40px;height:40px;font-size:22px;border:1px solid var(--line)}
+form{overflow-y:auto;padding:14px 16px;display:grid;gap:12px}
+label{display:grid;gap:5px;font-weight:600;font-size:15px}
+input,textarea{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+textarea{min-height:70px;resize:vertical}
+.irow{display:grid;grid-template-columns:1fr 58px 82px 40px;gap:6px;margin-bottom:6px}
+.irow input{padding:11px 8px}
+.x{background:#fde8e8;color:#b91c1c;border-radius:10px;font-size:20px}
+.add{background:#e3f2f0;color:var(--pri2);border-radius:10px;padding:11px;font-weight:700;width:100%}
+.foot{padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#fff}
+.tot{display:flex;justify-content:space-between;font-size:15px;color:var(--mut)}
+.tot.big{font-size:20px;font-weight:800;color:var(--ink);margin:2px 0 10px}
+.save{width:100%;background:var(--pri);color:#fff;font-weight:800;font-size:18px;border-radius:14px;padding:15px;min-height:54px}
+.err{color:#b91c1c;font-size:14px;min-height:20px;margin:0}
+</style>
+</head>
+<body>
+<header>
+  <h1>أوردراتي</h1>
+  <button class="btn-ghost" id="exp">نسخة احتياطية</button>
+</header>
+
+<div class="stats">
+  <div class="stat"><b id="sCount">٠</b><span>أوردرات النهارده</span></div>
+  <div class="stat"><b id="sSum">٠ ج.م</b><span>إجمالي النهارده (بدون الملغي)</span></div>
+</div>
+
+<div class="tools"><input class="search" id="q" type="search" placeholder="ابحث بالاسم أو رقم الموبايل" aria-label="بحث"></div>
+<div class="chips" id="chips" role="tablist"></div>
+<main id="list"></main>
+
+<button class="fab" id="newBtn">+ أوردر جديد</button>
+
+<div class="sheet" id="sheet">
+  <div class="panel" role="dialog" aria-modal="true" aria-label="أوردر جديد">
+    <div class="ph"><h2>أوردر جديد</h2><button class="close" id="closeBtn" aria-label="إغلاق">×</button></div>
+    <form id="f" autocomplete="off">
+      <label>اسم العميل<input id="fName" required></label>
+      <label>رقم الموبايل<input id="fPhone" type="tel" inputmode="tel" placeholder="01xxxxxxxxx" required></label>
+      <label>العنوان<textarea id="fAddr"></textarea></label>
+      <div>
+        <div style="font-weight:600;font-size:15px;margin-bottom:5px">الأصناف (الصنف – الكمية – السعر)</div>
+        <div id="items"></div>
+        <button type="button" class="add" id="addItem">+ إضافة صنف</button>
+      </div>
+      <label>رسوم التوصيل (ج.م)<input id="fFee" type="number" inputmode="decimal" min="0" value="0"></label>
+      <label>ملاحظات<textarea id="fNote"></textarea></label>
+      <p class="err" id="err" role="alert"></p>
+    </form>
+    <div class="foot">
+      <div class="tot"><span>مجموع الأصناف</span><span id="tSub">٠ ج.م</span></div>
+      <div class="tot big"><span>الإجمالي</span><span id="tAll">٠ ج.م</span></div>
+      <button class="save" id="saveBtn">حفظ الأوردر</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const KEY = 'orders_v1';
+const ST = {
+  new:['جديد','#2563eb'], prep:['قيد التجهيز','#b45309'], out:['خرج للتوصيل','#7c3aed'],
+  done:['تم التسليم','#15803d'], cancel:['ملغي','#b91c1c']
+};
+const $ = id => document.getElementById(id);
+const money = n => new Intl.NumberFormat('ar-EG').format(Math.round(n * 100) / 100) + ' ج.م';
+const latin = s => String(s).replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sub = o => o.items.reduce((s, i) => s + i.q * i.p, 0);
+const total = o => sub(o) + (+o.fee || 0);
+
+let orders = [];
+try { orders = JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { orders = []; }
+let filter = 'all', query = '';
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(orders)); } catch (e) { alert('تعذر الحفظ: مساحة التخزين ممتلئة'); } };
+
+function renderChips() {
+  const counts = {all: orders.length};
+  orders.forEach(o => counts[o.status] = (counts[o.status] || 0) + 1);
+  const all = [['all', 'الكل'], ...Object.entries(ST).map(([k, v]) => [k, v[0]])];
+  $('chips').innerHTML = all.map(([k, n]) =>
+    `<button class="chip ${filter === k ? 'on' : ''}" data-f="${k}">${n} (${(counts[k] || 0).toLocaleString('ar-EG')})</button>`).join('');
+}
+
+function renderStats() {
+  const today = new Date().toDateString();
+  const t = orders.filter(o => new Date(o.createdAt).toDateString() === today);
+  $('sCount').textContent = t.length.toLocaleString('ar-EG');
+  $('sSum').textContent = money(t.filter(o => o.status !== 'cancel').reduce((s, o) => s + total(o), 0));
+}
+
+function render() {
+  renderChips(); renderStats();
+  const q = latin(query.trim().toLowerCase());
+  const list = orders.filter(o => (filter === 'all' || o.status === filter) &&
+    (!q || o.name.toLowerCase().includes(q) || latin(o.phone).includes(q)))
+    .sort((a, b) => b.createdAt - a.createdAt);
+  if (!list.length) {
+    $('list').innerHTML = `<div class="empty">${orders.length ? 'مفيش أوردرات مطابقة للبحث أو الفلتر.' : 'لسه مفيش أوردرات. دوس على «أوردر جديد» عشان تضيف أول أوردر.'}</div>`;
+    return;
+  }
+  $('list').innerHTML = list.map(o => {
+    const [label, color] = ST[o.status];
+    const wa = 'https://wa.me/2' + latin(o.phone).replace(/\D/g, '').replace(/^0/, '');
+    return `<article class="order" style="--c:${color}">
+      <div class="row"><div><div class="name">${esc(o.name)}</div>
+        <div class="meta">${esc(o.phone)} • ${new Date(o.createdAt).toLocaleString('ar-EG', {dateStyle:'short', timeStyle:'short'})}</div></div>
+        <span class="badge">${label}</span></div>
+      ${o.address ? `<div class="meta">📍 ${esc(o.address)}</div>` : ''}
+      <div class="items">${o.items.map(i => `<div><span>${esc(i.n)} × ${i.q.toLocaleString('ar-EG')}</span><span>${money(i.q * i.p)}</span></div>`).join('')}</div>
+      ${o.notes ? `<div class="note">${esc(o.notes)}</div>` : ''}
+      <div class="sum"><span>الإجمالي <small>(شامل توصيل ${money(+o.fee || 0)})</small></span><span>${money(total(o))}</span></div>
+      <div class="sts">${Object.entries(ST).map(([k, v]) =>
+        `<button class="${o.status === k ? 'cur' : ''}" style="--c:${v[1]}" data-id="${o.id}" data-st="${k}">${v[0]}</button>`).join('')}</div>
+      <div class="acts"><a href="tel:${esc(latin(o.phone))}">اتصال</a><a href="${wa}" target="_blank" rel="noopener">واتساب</a>
+        <button class="del" data-del="${o.id}">حذف</button></div>
+    </article>`;
+  }).join('');
+}
+
+/* ---- list events ---- */
+$('chips').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
+$('q').oninput = e => { query = e.target.value; render(); };
+$('list').onclick = e => {
+  const s = e.target.closest('[data-st]');
+  if (s) { const o = orders.find(x => x.id === s.dataset.id); if (o) { o.status = s.dataset.st; save(); render(); } return; }
+  const d = e.target.closest('[data-del]');
+  if (d && confirm('متأكد إنك عايز تحذف الأوردر ده؟')) { orders = orders.filter(x => x.id !== d.dataset.del); save(); render(); }
+};
+
+/* ---- form ---- */
+function addRow(n = '', q = 1, p = '') {
+  const r = document.createElement('div');
+  r.className = 'irow';
+  r.innerHTML = `<input class="in-n" placeholder="الصنف" aria-label="اسم الصنف" value="${esc(n)}">
+    <input class="in-q" type="number" inputmode="numeric" min="1" value="${q}" aria-label="الكمية">
+    <input class="in-p" type="number" inputmode="decimal" min="0" placeholder="السعر" aria-label="السعر" value="${p}">
+    <button type="button" class="x" aria-label="حذف الصنف">×</button>`;
+  $('items').appendChild(r);
+}
+function readItems() {
+  return [...document.querySelectorAll('.irow')].map(r => ({
+    n: r.querySelector('.in-n').value.trim(),
+    q: Math.max(1, +r.querySelector('.in-q').value || 1),
+    p: Math.max(0, +r.querySelector('.in-p').value || 0)
+  })).filter(i => i.n);
+}
+function calc() {
+  const s = readItems().reduce((a, i) => a + i.q * i.p, 0);
+  $('tSub').textContent = money(s);
+  $('tAll').textContent = money(s + (+$('fFee').value || 0));
+}
+function openSheet() {
+  $('f').reset(); $('items').innerHTML = ''; $('err').textContent = ''; addRow(); calc();
+  $('sheet').classList.add('open'); $('fName').focus();
+}
+const closeSheet = () => $('sheet').classList.remove('open');
+$('newBtn').onclick = openSheet;
+$('closeBtn').onclick = closeSheet;
+$('sheet').onclick = e => { if (e.target === $('sheet')) closeSheet(); };
+$('addItem').onclick = () => { addRow(); };
+$('items').onclick = e => {
+  if (e.target.closest('.x')) { const rows = document.querySelectorAll('.irow'); if (rows.length > 1) e.target.closest('.irow').remove(); calc(); }
+};
+$('f').addEventListener('input', calc);
+$('saveBtn').onclick = () => {
+  const name = $('fName').value.trim(), phone = $('fPhone').value.trim(), items = readItems();
+  if (!name) return $('err').textContent = 'اكتب اسم العميل.';
+  if (!phone) return $('err').textContent = 'اكتب رقم الموبايل.';
+  if (!items.length) return $('err').textContent = 'أضف صنف واحد على الأقل.';
+  orders.push({
+    id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
+    name, phone, address: $('fAddr').value.trim(), items,
+    fee: Math.max(0, +$('fFee').value || 0), notes: $('fNote').value.trim(),
+    status: 'new', createdAt: Date.now()
+  });
+  save(); closeSheet(); filter = 'all'; render();
+};
+
+/* ---- backup ---- */
+$('exp').onclick = () => {
+  const blob = new Blob([JSON.stringify({exportedAt: new Date().toISOString(), orders}, null, 2)], {type: 'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'orders-backup-' + new Date().toISOString().slice(0, 10) + '.json';
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+
+render();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
