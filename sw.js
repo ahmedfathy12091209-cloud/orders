@@ -1,4 +1,4 @@
-const CACHE = 'orders-v3';
+const CACHE = 'orders-v4';
 const FILES = ['./', 'index.html', 'manifest.json', 'icon.svg'];
 
 self.addEventListener('install', e => {
