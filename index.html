@@ -157,7 +157,9 @@ function render() {
   }
   $('list').innerHTML = list.map(o => {
     const [label, color] = ST[o.status];
-    const wa = 'https://wa.me/2' + latin(o.phone).replace(/\D/g, '').replace(/^0/, '');
+    const waNum = (() => { let n = latin(o.phone).replace(/\D/g, '').replace(/^00/, ''); if (n.startsWith('20')) return n; return '20' + n.replace(/^0/, ''); })();
+    const waMsg = `أهلاً ${o.name}، تأكيد طلبك:\n` + o.items.map(i => `${i.n} × ${i.q}`).join('\n') + `\nالإجمالي: ${total(o)} ج.م (شامل التوصيل ${+o.fee || 0} ج.م)`;
+    const wa = 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(waMsg);
     return `<article class="order" style="--c:${color}">
       <div class="row"><div><div class="name">${esc(o.name)}</div>
         <div class="meta">${esc(o.phone)} • ${new Date(o.createdAt).toLocaleString('ar-EG', {dateStyle:'short', timeStyle:'short'})}</div></div>
