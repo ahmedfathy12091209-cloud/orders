@@ -243,18 +243,35 @@ $('saveBtn').onclick = () => {
 
 /* ---- close shift ---- */
 $('closeShift').onclick = () => {
-  const shiftOrders = orders.filter(o => Number(o.createdAt) >= shiftStart);
-  const activeOrders = shiftOrders.filter(o => o.status !== 'cancel');
-  const sales = activeOrders.reduce((sum, o) => sum + total(o), 0);
-  const canceled = shiftOrders.length - activeOrders.length;
-  const startText = new Date(shiftStart).toLocaleString('ar-EG', {dateStyle:'short', timeStyle:'short'});
-  const endText = new Date().toLocaleString('ar-EG', {dateStyle:'short', timeStyle:'short'});
-  const message = `تقرير الشيفت\\nمن: ${startText}\\nإلى: ${endText}\\n\\nعدد الأوردرات: ${shiftOrders.length.toLocaleString('ar-EG')}\\nالأوردرات غير الملغية: ${activeOrders.length.toLocaleString('ar-EG')}\\nالأوردرات الملغية: ${canceled.toLocaleString('ar-EG')}\\nإجمالي المبيعات (بدون الملغي): ${money(sales)}\\n\\nهيبدأ شيفت جديد بعد التأكيد.`;
+  if (!orders.length) {
+    alert('مفيش أوردرات لتقفيلها.');
+    return;
+  }
+
+  const active = orders.filter(o => o.status !== 'cancel');
+  const canceled = orders.length - active.length;
+  const sales = active.reduce((sum, o) => sum + total(o), 0);
+
+  const message = [
+    'تقرير تقفيل الشيفت',
+    `عدد الأوردرات: ${orders.length}`,
+    `غير الملغية: ${active.length}`,
+    `الملغية: ${canceled}`,
+    `الإجمالي: ${money(sales)}`,
+    '',
+    'هيتم مسح الأوردرات بعد التأكيد.'
+  ].join('\n');
+
   if (!confirm(message)) return;
-  shiftStart = Date.now();
-  localStorage.setItem(SHIFT_KEY, String(shiftStart));
+
+  orders.length = 0;
+  save();
+  filter = 'all';
+  render();
   alert('تم قفل الشيفت وبدء شيفت جديد بنجاح.');
 };
+
+
 
 /* ---- backup ---- */
 $('exp').onclick = () => {
